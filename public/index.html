@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboLab // Mission Control</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">RL</div>
+      <div>
+        <strong>ROBOLAB</strong>
+        <span>MISSION CONTROL</span>
+      </div>
+    </div>
+    <div class="status"><i></i> SISTEMA ONLINE</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SIMULADOR EDUCATIVO DE ROBÓTICA</p>
+        <h1>Piensa. Programa.<br><em>Hazlo funcionar.</em></h1>
+        <p class="lead">Construye algoritmos, prueba sensores y depura tu robot para superar misiones reales de laboratorio.</p>
+      </div>
+      <div class="hud-card">
+        <span>REPUTACIÓN</span>
+        <b id="reputation">NOVATO</b>
+        <div class="xp"><i id="xpBar"></i></div>
+        <small id="xpText">0 XP</small>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <aside class="panel missions">
+        <div class="panel-head"><span>MISIONES</span><span id="missionCount">1/3</span></div>
+        <div id="levelList"></div>
+        <div class="concept">
+          <span class="label">CONCEPTO</span>
+          <h3 id="conceptTitle">Algoritmos</h3>
+          <p id="conceptText">Una secuencia de instrucciones define el comportamiento del robot.</p>
+        </div>
+      </aside>
+
+      <section class="panel lab">
+        <div class="lab-head">
+          <div>
+            <span class="label" id="levelDifficulty">FÁCIL</span>
+            <h2 id="levelTitle">Primer movimiento</h2>
+          </div>
+          <div class="metrics">
+            <div><span>INSTRUCCIONES</span><b id="instructionCount">0</b></div>
+            <div><span>ENERGÍA</span><b id="energy">100%</b></div>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="Tablero del robot"></div>
+          <div class="robot-status">
+            <span class="pulse"></span>
+            <span id="robotStatus">ESPERANDO PROGRAMA</span>
+          </div>
+        </div>
+
+        <div class="program-area">
+          <div class="program-head">
+            <div><span class="label">PROGRAMA</span><h3>Secuencia de control</h3></div>
+            <button id="clearBtn" class="ghost">Limpiar</button>
+          </div>
+          <div id="program" class="program" aria-label="Programa del robot"></div>
+          <div class="commands">
+            <button data-cmd="up">↑<span>ADELANTE</span></button>
+            <button data-cmd="left">↺<span>GIRAR IZQ.</span></button>
+            <button data-cmd="right">↻<span>GIRAR DER.</span></button>
+            <button data-cmd="scan">⌁<span>ESCANEAR</span></button>
+          </div>
+          <div class="actions">
+            <button id="runBtn" class="run">▶ EJECUTAR PROGRAMA</button>
+            <button id="resetBtn" class="ghost">REINICIAR</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel intel">
+        <div class="panel-head">CENTRO DE DATOS</div>
+        <div class="objective">
+          <span class="label">OBJETIVO</span>
+          <p id="objective">Llega al núcleo de energía.</p>
+        </div>
+        <div class="tip">
+          <span class="label">💡 PISTA DE INGENIERÍA</span>
+          <p id="tip">Antes de ejecutar, piensa en la secuencia completa. Un buen algoritmo evita movimientos innecesarios.</p>
+        </div>
+        <div class="score-box">
+          <span class="label">PUNTUACIÓN</span>
+          <strong id="score">0</strong>
+          <small>Mejor: <b id="bestScore">0</b></small>
+        </div>
+        <div class="leaderboard">
+          <div class="panel-head">TOP ROBÓTICOS</div>
+          <div id="leaderboardList"><span class="muted">Cargando...</span></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="success-icon">✓</div>
+      <p class="eyebrow">MISIÓN COMPLETADA</p>
+      <h2 id="modalTitle">Excelente trabajo</h2>
+      <p id="modalText"></p>
+      <div class="result-grid">
+        <div><span>PUNTOS</span><b id="modalScore">0</b></div>
+        <div><span>INSTRUCCIONES</span><b id="modalMoves">0</b></div>
+      </div>
+      <input id="playerName" maxlength="20" placeholder="Tu nombre / alias">
+      <button id="saveBtn" class="run">GUARDAR RESULTADO</button>
+      <button id="nextBtn" class="ghost">SIGUIENTE MISIÓN</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
